@@ -1,0 +1,20 @@
+from algorithms import *
+
+records = [231045, 210378, 254901, 219822, 247110, 226539, 212004]
+print("Records :", records)
+key = 247110
+
+pos, c = linear_search(records, key)
+print(f"\n1) Linear search : index {pos}, comparisons {c}")
+
+s = sorted(records)                     # preprocessing
+print("\nSorted  :", s)
+pos, c = binary_search(s, key, 0, len(s) - 1)
+print(f"2) Binary search : index {pos}, comparisons {c}")
+
+table = build_hash(records)             # preprocessing
+print(f"\nHash table size m = {len(table)}")
+for slot, chain in enumerate(table):
+    print(f"  slot {slot:2d} -> {[k for k, _ in chain]}")
+pos, c = hash_search(table, key)
+print(f"3) Hash search   : index {pos}, comparisons {c}")
