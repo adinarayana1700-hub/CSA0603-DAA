@@ -1,0 +1,33 @@
+import json, random, time
+from algorithms import *
+
+def timed(f, keys):
+    best = float("inf")
+    for _ in range(3):                  # best of 3 runs
+        t0 = time.perf_counter()
+        for k in keys:
+            f(k)
+        best = min(best, time.perf_counter() - t0)
+    comps = sum(f(k)[1] for k in keys) / len(keys)
+    return best / len(keys) * 1e6, comps
+
+results = []
+print(f"{'n':>8} {'Algorithm':<7} {'prep(ms)':>9} "
+      f"{'time/search(us)':>16} {'comparisons':>12}")
+for n in (1000, 10000, 100000, 1000000):
+    a = make_records(n)
+    rng = random.Random(7)
+    keys = rng.sample(a, 90) + list(range(299999990, 300000000))
+    rng.shuffle(keys)                   # 90 hits + 10 misses
+    t0 = time.perf_counter(); s = sorted(a)
+    p_sort = (time.perf_counter() - t0) * 1000
+    t0 = time.perf_counter(); tab = build_hash(a)
+    p_hash = (time.perf_counter() - t0) * 1000
+    for name, prep, f in (
+        ("Linear", 0, lambda k: linear_search(a, k)),
+        ("Binary", p_sort, lambda k: binary_search(s, k, 0, n-1)),
+        ("Hash", p_hash, lambda k: hash_search(tab, k))):
+        us, c = timed(f, keys * (1 if name == "Linear" else 100))
+        results.append(dict(n=n, alg=name, prep=prep, us=us, comps=c))
+        print(f"{n:>8} {name:<7} {prep:>9.2f} {us:>16.3f} {c:>12.2f}")
+json.dump(results, open("results.json", "w"))
