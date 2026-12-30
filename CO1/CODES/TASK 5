@@ -1,0 +1,27 @@
+from algorithms import *
+
+n = 100000
+a = make_records(n)
+s, t = sorted(a), build_hash(a)
+missing = 299999999                     # not in the database
+
+def row(name, f, best, keys):
+    b = f(best)[1]
+    avg = sum(f(k)[1] for k in keys) / len(keys)
+    return name, b, avg
+
+keys = a[::500]
+res = [
+    row("Linear", lambda k: linear_search(a, k), a[0], keys),
+    row("Binary", lambda k: binary_search(s, k, 0, n-1),
+        s[(n-1)//2], keys),
+    row("Hash", lambda k: hash_search(t, k),
+        next(c for c in t if c)[0][0], keys)]
+
+worst = [linear_search(a, missing)[1],
+         max(binary_search(s, k, 0, n-1)[1] for k in a),
+         max(len(c) for c in t)]
+print(f"n = {n}")
+print(f"{'Algorithm':<9} {'Best':>5} {'Average':>10} {'Worst':>8}")
+for (name, b, avg), w in zip(res, worst):
+    print(f"{name:<9} {b:>5} {avg:>10.2f} {w:>8}")
