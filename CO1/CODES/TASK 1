@@ -1,0 +1,46 @@
+"""Common search algorithms used by all task programs."""
+import random
+
+def make_records(n, seed=2026):
+    """n unique 9-digit registration numbers in random order."""
+    rng = random.Random(seed)
+    return rng.sample(range(210000000, 260000000), n)
+
+def linear_search(a, key):              # Approach 1: iterative
+    comps = 0
+    for i in range(len(a)):
+        comps += 1
+        if a[i] == key:
+            return i, comps
+    return -1, comps
+
+def binary_search(a, key, low, high, comps=0):   # Approach 2: recursive
+    if low > high:
+        return -1, comps
+    mid = (low + high) // 2
+    comps += 1                          # one three-way key comparison
+    if a[mid] == key:
+        return mid, comps
+    if key < a[mid]:
+        return binary_search(a, key, low, mid - 1, comps)
+    return binary_search(a, key, mid + 1, high, comps)
+
+def next_prime(x):
+    while any(x % d == 0 for d in range(2, int(x ** 0.5) + 1)):
+        x += 1
+    return x
+
+def build_hash(a):                      # Approach 3: preprocessing
+    m = next_prime(int(len(a) / 0.75))
+    table = [[] for _ in range(m)]
+    for i, k in enumerate(a):
+        table[k % m].append((k, i))
+    return table
+
+def hash_search(table, key):
+    comps = 0
+    for k, i in table[key % len(table)]:
+        comps += 1
+        if k == key:
+            return i, comps
+    return -1, comps
