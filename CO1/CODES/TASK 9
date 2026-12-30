@@ -1,0 +1,19 @@
+import sys
+from algorithms import *
+
+sys.setrecursionlimit(5000)
+for n in (1000, 10000, 100000, 1000000):
+    a = make_records(n)
+    s, t = sorted(a), build_hash(a)
+    tests = [("first", a[0]), ("middle", a[n//2]),
+             ("last", a[-1]), ("absent", 299999999)]
+    print(f"n = {n}")
+    for label, key in tests:
+        i, _ = linear_search(a, key)
+        j, _ = binary_search(s, key, 0, n - 1)
+        h, _ = hash_search(t, key)
+        exp = key != 299999999
+        ok = ((i >= 0) == (j >= 0) == (h >= 0) == exp
+              and (not exp or a[i] == s[j] == a[h] == key))
+        print(f"   {label:<7} key={key}  found={exp!s:<5} "
+              f"{'PASS' if ok else 'FAIL'}")
