@@ -1,0 +1,14 @@
+from math import floor, log2
+
+print("Operation counts from the derived formulas")
+print(f"{'n':>9} {'Lin (n+1)/2':>12} {'Bin W(n)':>9} "
+      f"{'Sort n*log2n':>13} {'Build n':>9}")
+for n in (10**3, 10**4, 10**5, 10**6):
+    print(f"{n:>9} {(n+1)/2:>12.1f} {floor(log2(n))+1:>9} "
+          f"{n*log2(n):>13.0f} {n:>9}")
+
+n, q = 10**6, 50000
+print(f"\nTotal cost for n = {n}, q = {q} searches")
+print(f"Linear : {q*(n+1)/2:.3e}")
+print(f"Binary : {n*log2(n) + q*(floor(log2(n))+1):.3e}")
+print(f"Hash   : {n + q*(1 + 0.75/2):.3e}")
