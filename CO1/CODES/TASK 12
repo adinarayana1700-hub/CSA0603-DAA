@@ -1,0 +1,13 @@
+import json
+
+r = json.load(open("results.json"))
+big = {x["alg"]: x for x in r if x["n"] == 10**6}
+base = big["Linear"]["us"]
+print("n = 1,000,000 : which design pays off?")
+for alg in ("Binary", "Hash"):
+    saving = (base - big[alg]["us"]) / 1000          # ms per search
+    q = big[alg]["prep"] / saving
+    print(f"{alg:<6}: preprocessing {big[alg]['prep']:.0f} ms is "
+          f"recovered after {q:.0f} searches")
+best = min(big, key=lambda a: big[a]["us"])
+print("\nFastest search per query :", best)
