@@ -1,0 +1,16 @@
+def search(a, key, low, high, depth=0):
+    n = high - low + 1
+    print(f"Call {depth+1}: subproblem size n = {n}")
+    if n <= 0:
+        return -1
+    mid = (low + high) // 2
+    if a[mid] == key:
+        print(f"Found at index {mid}")
+        return mid
+    if key < a[mid]:                    # only ONE branch is taken
+        return search(a, key, low, mid - 1, depth + 1)
+    return search(a, key, mid + 1, high, depth + 1)
+
+records = list(range(220000001, 220001025))   # 1024 sorted numbers
+search(records, records[-1], 0, len(records) - 1)
+print("\nRecurrence: T(n) = T(n/2) + 1,  T(1) = 1")
