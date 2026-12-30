@@ -1,0 +1,12 @@
+from math import log2
+
+print("Growth of functions (approximate operations)")
+print(f"{'n':>9} {'O(1)':>5} {'O(log n)':>9} {'O(n)':>9} "
+      f"{'O(n log n)':>11}")
+for n in (10**3, 10**4, 10**5, 10**6, 10**7):
+    print(f"{n:>9} {1:>5} {log2(n):>9.2f} {n:>9} {n*log2(n):>11.0f}")
+
+print("\nWhen n grows 1000 times (1,000 -> 1,000,000):")
+print(f"Linear work grows {10**6/10**3:.0f} times")
+print(f"Binary work grows {log2(10**6)/log2(10**3):.0f} times")
+print("Hash work stays about the same (expected)")
