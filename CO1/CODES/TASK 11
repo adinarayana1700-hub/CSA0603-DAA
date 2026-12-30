@@ -1,0 +1,12 @@
+import json
+from math import log2
+
+r = json.load(open("results.json"))
+get = {(x["alg"], x["n"]): x for x in r}
+print("Growth ratio when n goes from 1,000 to 1,000,000")
+print(f"{'Algorithm':<9} {'Theory':>8} {'Comparisons':>12} {'Time':>8}")
+theory = {"Linear": 1000, "Binary": log2(10**6)/log2(10**3), "Hash": 1}
+for alg, th in theory.items():
+    s, b = get[alg, 1000], get[alg, 10**6]
+    print(f"{alg:<9} {th:>8.1f} {b['comps']/s['comps']:>12.2f} "
+          f"{b['us']/s['us']:>8.2f}")
