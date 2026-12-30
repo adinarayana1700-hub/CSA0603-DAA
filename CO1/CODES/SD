@@ -1,0 +1,28 @@
+import json, random, time
+from algorithms import *
+
+r = json.load(open("results.json"))
+big = {x["alg"]: x for x in r if x["n"] == 10**6}
+Q = 50000
+print("CPU seconds needed for 50,000 searches (measured cost)")
+for alg, x in big.items():
+    sec = Q * x["us"] / 1e6
+    print(f"{alg:<6}: {sec:10.3f} s per hour "
+          f"= {sec/36:7.3f}% of one CPU core")
+
+# Modified design: add daily records without rebuilding
+a = make_records(1000000)
+table = build_hash(a)
+new = list(range(270000000, 270002000))      # 2,000 new students
+t0 = time.perf_counter()
+for k in new:
+    table[k % len(table)].append((k, len(a)))
+    a.append(k)
+print(f"\nIncremental insert of 2000 : "
+      f"{(time.perf_counter()-t0)*1000:.2f} ms")
+t0 = time.perf_counter(); build_hash(a)
+print(f"Full rebuild of hash table : "
+      f"{(time.perf_counter()-t0)*1000:.2f} ms")
+print(f"Load factor after insert   : {len(a)/len(table):.3f}")
+ok = all(hash_search(table, k)[0] >= 0 for k in new)
+print("All new records searchable :", ok)
