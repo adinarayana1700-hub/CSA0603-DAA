@@ -1,0 +1,12 @@
+from algorithms import *
+
+print("Average key comparisons per successful search")
+print(f"{'n':>8} {'Linear':>10} {'Binary':>8} {'Hash':>6}")
+for n in (1000, 2000, 4000, 8000, 16000):
+    a = make_records(n)
+    s, t = sorted(a), build_hash(a)
+    keys = a[::n // 200]                # 200 sample keys
+    lin = sum(linear_search(a, k)[1] for k in keys) / len(keys)
+    bn = sum(binary_search(s, k, 0, n - 1)[1] for k in keys) / len(keys)
+    hs = sum(hash_search(t, k)[1] for k in keys) / len(keys)
+    print(f"{n:>8} {lin:>10.1f} {bn:>8.2f} {hs:>6.2f}")
